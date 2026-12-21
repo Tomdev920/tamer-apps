@@ -254,40 +254,52 @@
 <script>
   (function () {
     var v = document.getElementById('plush'), still = document.getElementById('still');
-    var WAVE = 'plush-alpha.webm';
-    /* the talk clip: point this at whatever motion clip is ready */
-    /* talk/wave point at the idle clip until a real per-motion clip is deployed:
-       never point the video at a file that is not in the repo */
-    var MOTIONS = { idle: WAVE, wave: WAVE, talk: WAVE };
+    /* every clip ships twice: alpha WebM first, then an H.264 MP4 with the page
+       background baked in, so webviews without VP9 alpha still animate */
+    var CLIPS = {
+      idle: { webm: 'plush-alpha.webm', mp4: 'plush-light.mp4' },
+      wave: { webm: 'plush-alpha.webm', mp4: 'plush-light.mp4' },
+      talk: { webm: 'plush-alpha.webm', mp4: 'plush-light.mp4' }
+    };
 
     function showStill(){ if (v) v.style.display='none'; if (still) still.style.display='block'; }
+    if (!v) { showStill(); return; }
     var probe = document.createElement('video');
-    if (!v || !probe.canPlayType || probe.canPlayType('video/webm; codecs="vp9"') === '') { showStill(); return; }
-    var s = document.createElement('source'); s.src = MOTIONS.idle; s.type='video/webm'; v.appendChild(s);
+    /* browsers that cannot decode VP9 alpha (in-app webviews) start on the MP4 */
+    var useMp4 = !(probe.canPlayType && probe.canPlayType('video/webm; codecs="vp9"') !== '');
+    var currentMotion = 'idle', currentClip = null, watchdog = null;
 
-    var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; var a = v.play(); if (a && a.catch) a.catch(function(){}); });
-
-    /* ---- motion switching: one function, point it at any clip ---- */
-    var currentMotion = 'idle', currentSrc = MOTIONS.idle;
+    function fillSources(clip){
+      while (v.firstChild) v.removeChild(v.firstChild);
+      var list = useMp4 ? [clip.mp4] : [clip.webm, clip.mp4];
+      for (var i = 0; i < list.length; i++) {
+        var el = document.createElement('source');
+        el.src = list[i];
+        el.type = /\.mp4/.test(list[i]) ? 'video/mp4' : 'video/webm';
+        v.appendChild(el);
+      }
+    }
     function playMotion(name){
-      var src = MOTIONS[name] || MOTIONS.idle;
+      var clip = CLIPS[name] || CLIPS.idle;
+      currentMotion = name;
       /* same clip already playing: leave it alone so hover never interrupts it */
-      if (src === currentSrc) { currentMotion = name; return; }
-      currentMotion = name; currentSrc = src;
-      var srcEl = v.querySelector('source');
-      if (!srcEl) { srcEl = document.createElement('source'); srcEl.type='video/webm'; v.appendChild(srcEl); }
-      srcEl.src = src;
+      if (clip === currentClip && v.currentSrc) return;
+      currentClip = clip;
+      fillSources(clip);
       v.load();
       var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+      clearTimeout(watchdog);
+      if (!useMp4) watchdog = setTimeout(function(){
+        if (v.readyState < 2 || v.currentTime === 0) { useMp4 = true; currentClip = null; playMotion(currentMotion); }
+      }, 2500);
     }
     /* a clip that fails to load must never leave the hero broken */
     v.addEventListener('error', function(){
-      if (currentSrc !== MOTIONS.idle) {
-        currentSrc = MOTIONS.idle; currentMotion = 'idle';
-        var e = v.querySelector('source'); if (e) e.src = MOTIONS.idle;
-        v.load(); var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
-      } else { showStill(); }
+      if (!useMp4) { useMp4 = true; currentClip = null; playMotion(currentMotion); }
+      else { showStill(); }
     }, true);
+    playMotion('idle');
+    var firstPlay = v.play(); if (firstPlay && firstPlay.catch) firstPlay.catch(function(){});
 
     /* ---- speech bubble ---- */
     var bubble = document.getElementById('bubble'), bubbleText = document.getElementById('bubbleText');
