@@ -132,6 +132,8 @@
     .grid{grid-template-columns:repeat(6,1fr)}
     .mascot{height:clamp(150px,20vw,200px)}
     h1{font-size:64px}
+    .wrap{padding-bottom:44px}
+    .dock{position:static;transform:none;margin:clamp(24px,4vh,36px) auto 0;box-shadow:0 16px 34px -26px rgba(90,64,45,.8)}
   }
   @media (prefers-reduced-motion:reduce){
     video{display:none}
@@ -263,6 +265,25 @@
     </ul>
   </main>
 
+  <nav class="dock" aria-label="تطبيقات سريعة">
+    <a class="dockapp" href="https://tom-code.pages.dev/" data-slug="tomcode" data-line="ده توم كود، اكتب كودك وهيتحفظ لوحده.">
+      <img src="icons/tomcode.webp" width="256" height="256" alt="" decoding="async">
+      <span>TOM Code</span>
+    </a>
+    <a class="dockapp" href="https://tawba.tom-salawat.workers.dev/" data-slug="tawba" data-line="ده توبة، بيفكرك بالصلاة والأذكار.">
+      <img src="icons/tawba.webp" width="256" height="256" alt="" decoding="async">
+      <span>توبة</span>
+    </a>
+    <a class="dockapp" href="https://loqma-calorie.pages.dev/" data-slug="loqma" data-line="دي لقمة، صوّر أكلك واعرف سعراتك.">
+      <img src="icons/loqma.webp" width="256" height="256" alt="" decoding="async">
+      <span>لقمة</span>
+    </a>
+    <a class="dockapp" href="https://sunstep.pages.dev/" data-slug="sunstep" data-line="دي صن ستيب، نط وجري واجمع كله.">
+      <img src="icons/sunstep.webp" width="256" height="256" alt="" decoding="async">
+      <span>SUNSTEP</span>
+    </a>
+  </nav>
+
   <footer>اتعمل بحب على <a href="https://tamer.is-a.dev/" target="_blank" rel="noopener">TOM.DEV</a></footer>
 </div>
 
@@ -280,25 +301,6 @@
   <p class="sdesc" id="sdesc"></p>
   <div class="slinks" id="slinks"></div>
 </aside>
-
-<nav class="dock" aria-label="تطبيقات سريعة">
-    <a class="dockapp" href="https://tom-code.pages.dev/" data-slug="tomcode" data-line="ده توم كود، اكتب كودك وهيتحفظ لوحده.">
-      <img src="icons/tomcode.webp" width="256" height="256" alt="" decoding="async">
-      <span>TOM Code</span>
-    </a>
-    <a class="dockapp" href="https://tawba.tom-salawat.workers.dev/" data-slug="tawba" data-line="ده توبة، بيفكرك بالصلاة والأذكار.">
-      <img src="icons/tawba.webp" width="256" height="256" alt="" decoding="async">
-      <span>توبة</span>
-    </a>
-    <a class="dockapp" href="https://loqma-calorie.pages.dev/" data-slug="loqma" data-line="دي لقمة، صوّر أكلك واعرف سعراتك.">
-      <img src="icons/loqma.webp" width="256" height="256" alt="" decoding="async">
-      <span>لقمة</span>
-    </a>
-    <a class="dockapp" href="https://sunstep.pages.dev/" data-slug="sunstep" data-line="دي صن ستيب، نط وجري واجمع كله.">
-      <img src="icons/sunstep.webp" width="256" height="256" alt="" decoding="async">
-      <span>SUNSTEP</span>
-    </a>
-</nav>
 
 <div id="panels" hidden>
     <div class="panel" data-slug="tuktuk">
