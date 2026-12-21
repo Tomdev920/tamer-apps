@@ -257,9 +257,11 @@
     /* every clip ships twice: alpha WebM first, then an H.264 MP4 with the page
        background baked in, so webviews without VP9 alpha still animate */
     var CLIPS = {
-      idle: { webm: 'plush-alpha.webm', mp4: 'plush-light.mp4' },
+      idle: { webm: 'plush-idle.webm', mp4: 'plush-idle-light.mp4' },
+      talk: { webm: 'plush-talk.webm', mp4: 'plush-talk-light.mp4' },
+      happy: { webm: 'plush-happy.webm', mp4: 'plush-happy-light.mp4' },
       wave: { webm: 'plush-alpha.webm', mp4: 'plush-light.mp4' },
-      talk: { webm: 'plush-alpha.webm', mp4: 'plush-light.mp4' }
+      surprised: { webm: 'plush-alpha.webm', mp4: 'plush-light.mp4' }
     };
 
     function showStill(){ if (v) v.style.display='none'; if (still) still.style.display='block'; }
