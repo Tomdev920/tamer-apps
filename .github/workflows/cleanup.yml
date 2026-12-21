@@ -1,0 +1,26 @@
+name: cleanup duplicate audio
+on:
+  push:
+    paths:
+      - 'audio/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: remove duplicate copies and this workflow
+        run: |
+          git config user.name "cleanup-bot"
+          git config user.email "cleanup-bot@users.noreply.github.com"
+          find audio -type f -name '* (*).mp3' -print -delete
+          git rm -q .github/workflows/cleanup.yml || true
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "remove duplicate audio copies"
+            git push
+          fi
