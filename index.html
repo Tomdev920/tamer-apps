@@ -44,7 +44,7 @@
     background-attachment:fixed;
     -webkit-tap-highlight-color:transparent;
   }
-  .wrap{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,28px) 128px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,28px) 172px}
 
   /* ---------- hero ---------- */
   .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(6px,1.8vh,14px)}
@@ -89,6 +89,10 @@
     box-shadow:0 4px 10px -5px rgba(90,64,45,.55);transition:transform .16s ease}
   .dockapp:hover img,.dockapp:focus-visible img{transform:translateY(-2px)}
   .dockapp span{font-size:10px;font-weight:500;color:#3B2E25;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.dockfade{position:fixed;left:0;right:0;bottom:0;z-index:40;pointer-events:none;
+    height:calc(112px + env(safe-area-inset-bottom,0px));
+    background:linear-gradient(180deg, rgba(246,228,206,0) 0%, rgba(246,228,206,.75) 46%, rgba(246,228,206,.97) 78%)}
 
   /* ---------- app sheet ---------- */
   .sheet{position:fixed;left:50%;z-index:70;
@@ -136,6 +140,7 @@
     h1{font-size:68px}
     .wrap{padding-bottom:44px}
     .dock{position:static;transform:none;margin:clamp(24px,4vh,36px) auto 0;box-shadow:0 16px 34px -26px rgba(90,64,45,.8)}
+    .dockfade{display:none}
   }
   @media (prefers-reduced-motion:reduce){
     video{display:none}
@@ -283,6 +288,7 @@
       <span>SUNSTEP</span>
     </a>
   </nav>
+  <div class="dockfade" aria-hidden="true"></div>
 
   <footer>اتعمل بحب على <a href="https://tamer.is-a.dev/" target="_blank" rel="noopener">TOM.DEV</a></footer>
 </div>
